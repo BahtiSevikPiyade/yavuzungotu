@@ -1,0 +1,1718 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Özür dilerim... 🥺</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Quicksand:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-blue: #a8d8ea;
+      --bg-blue-deep: #8ecae6;
+      --card-bg: rgba(255, 255, 255, 0.96);
+      --text-main: #2c3e50;
+      --text-soft: #5c6f82;
+      --accept-1: #2ecc71;
+      --accept-2: #27ae60;
+      --accept-shadow: rgba(39, 174, 96, 0.36);
+      --reject-1: #ff6b6b;
+      --reject-2: #e74c3c;
+      --reject-shadow: rgba(231, 76, 60, 0.34);
+      --discord-1: #5865f2;
+      --discord-2: #4752c4;
+      --discord-shadow: rgba(88, 101, 242, 0.38);
+      --card-shadow:
+        0 24px 60px rgba(34, 87, 122, 0.2),
+        0 6px 18px rgba(34, 87, 122, 0.1),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      --radius-card: 30px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100%;
+      min-height: 100dvh;
+      overflow-x: hidden;
+      font-family: 'Nunito', 'Quicksand', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      color: var(--text-main);
+      background-color: var(--bg-blue);
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 14px;
+      background: radial-gradient(circle at 20% 20%, #bfe6f3 0%, var(--bg-blue) 52%, #9ad0e4 100%);
+      transition: background 0.9s ease;
+    }
+
+    body.happy-mode {
+      background: radial-gradient(circle at 50% 25%, #ffe6f0 0%, #c8e7f5 48%, #a8d8ea 100%);
+    }
+
+    /* Repeating sad emoji background pattern */
+    .emoji-bg {
+      position: fixed;
+      inset: -360px;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.35;
+      background-repeat: repeat;
+      background-size: 320px 320px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320' viewBox='0 0 320 320'%3E%3Cg font-family='Apple Color Emoji, Segoe UI Emoji, Noto Color Emoji, sans-serif' font-size='34' text-anchor='middle' dominant-baseline='central'%3E%3Ctext x='40' y='44' transform='rotate(-12 40 44)'%3E%F0%9F%98%A2%3C/text%3E%3Ctext x='145' y='34' transform='rotate(10 145 34)'%3E%F0%9F%98%AD%3C/text%3E%3Ctext x='255' y='52' transform='rotate(-8 255 52)'%3E%F0%9F%A5%BA%3C/text%3E%3Ctext x='92' y='118' transform='rotate(14 92 118)'%3E%F0%9F%98%9E%3C/text%3E%3Ctext x='206' y='114' transform='rotate(-15 206 114)'%3E%F0%9F%98%94%3C/text%3E%3Ctext x='300' y='132' transform='rotate(12 300 132)'%3E%F0%9F%92%94%3C/text%3E%3Ctext x='32' y='198' transform='rotate(-10 32 198)'%3E%F0%9F%92%94%3C/text%3E%3Ctext x='138' y='204' transform='rotate(9 138 204)'%3E%F0%9F%98%A2%3C/text%3E%3Ctext x='252' y='194' transform='rotate(-11 252 194)'%3E%F0%9F%98%AD%3C/text%3E%3Ctext x='86' y='278' transform='rotate(-13 86 278)'%3E%F0%9F%A5%BA%3C/text%3E%3Ctext x='198' y='272' transform='rotate(11 198 272)'%3E%F0%9F%98%9E%3C/text%3E%3Ctext x='296' y='284' transform='rotate(-8 296 284)'%3E%F0%9F%98%94%3C/text%3E%3C/g%3E%3C/svg%3E");
+      animation: emojiDrift 36s linear infinite;
+      transition: opacity 0.8s ease;
+    }
+
+    body.happy-mode .emoji-bg {
+      opacity: 0.28;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320' viewBox='0 0 320 320'%3E%3Cg font-family='Apple Color Emoji, Segoe UI Emoji, Noto Color Emoji, sans-serif' font-size='32' text-anchor='middle' dominant-baseline='central'%3E%3Ctext x='44' y='48' transform='rotate(-10 44 48)'%3E%E2%9D%A4%EF%B8%8F%3C/text%3E%3Ctext x='150' y='38' transform='rotate(12 150 38)'%3E%F0%9F%A5%B0%3C/text%3E%3Ctext x='262' y='52' transform='rotate(-8 262 52)'%3E%E2%9C%A8%3C/text%3E%3Ctext x='92' y='128' transform='rotate(14 92 128)'%3E%F0%9F%92%96%3C/text%3E%3Ctext x='212' y='120' transform='rotate(-12 212 120)'%3E%F0%9F%98%BA%3C/text%3E%3Ctext x='42' y='212' transform='rotate(8 42 212)'%3E%F0%9F%8C%B8%3C/text%3E%3Ctext x='146' y='204' transform='rotate(-10 146 204)'%3E%F0%9F%8E%89%3C/text%3E%3Ctext x='258' y='208' transform='rotate(11 258 208)'%3E%F0%9F%92%95%3C/text%3E%3Ctext x='96' y='282' transform='rotate(-11 96 282)'%3E%E2%9C%A8%3C/text%3E%3Ctext x='204' y='278' transform='rotate(10 204 278)'%3E%E2%9D%A4%EF%B8%8F%3C/text%3E%3Ctext x='298' y='286' transform='rotate(-8 298 286)'%3E%F0%9F%A5%B0%3C/text%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    @keyframes emojiDrift {
+      from { transform: translate3d(0, 0, 0); }
+      to   { transform: translate3d(320px, 320px, 0); }
+    }
+
+    /* Hidden YouTube player (kept visually alive, not display:none) */
+    #yt-player-host {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 200px;
+      height: 200px;
+      opacity: 0.001;
+      pointer-events: none;
+      z-index: -1;
+      overflow: hidden;
+    }
+
+    /* Top-right mute/unmute toggle */
+    .audio-toggle {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      z-index: 950;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(255, 255, 255, 0.78);
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 8px 22px rgba(34, 87, 122, 0.16);
+      transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .audio-toggle:hover {
+      transform: translateY(-2px);
+      background: rgba(255, 255, 255, 0.92);
+      box-shadow: 0 12px 26px rgba(34, 87, 122, 0.22);
+    }
+
+    .audio-toggle:active {
+      transform: translateY(0) scale(0.96);
+    }
+
+    .audio-toggle .eq-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 12px;
+    }
+
+    .audio-toggle .eq-bars span {
+      display: block;
+      width: 3px;
+      border-radius: 2px;
+      background: var(--text-main);
+      height: 4px;
+    }
+
+    .audio-toggle.playing .eq-bars span:nth-child(1) {
+      animation: eqBounce 0.75s ease-in-out infinite alternate;
+    }
+    .audio-toggle.playing .eq-bars span:nth-child(2) {
+      animation: eqBounce 0.6s ease-in-out 0.18s infinite alternate;
+    }
+    .audio-toggle.playing .eq-bars span:nth-child(3) {
+      animation: eqBounce 0.85s ease-in-out 0.32s infinite alternate;
+    }
+
+    @keyframes eqBounce {
+      from { height: 3px; }
+      to   { height: 12px; }
+    }
+
+    /* Splash overlay to unlock audio */
+    .splash-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 22px;
+      padding: 24px;
+      text-align: center;
+      background: linear-gradient(160deg, rgba(168, 216, 234, 0.88), rgba(142, 202, 230, 0.94));
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      cursor: pointer;
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.65s;
+    }
+
+    .splash-overlay.hidden {
+      opacity: 0;
+      transform: scale(1.04);
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .splash-badge {
+      width: 96px;
+      height: 96px;
+      border-radius: 30px;
+      background: rgba(255, 255, 255, 0.92);
+      display: grid;
+      place-items: center;
+      font-size: 46px;
+      box-shadow: 0 20px 44px rgba(34, 87, 122, 0.22);
+      animation: gentleFloat 2.8s ease-in-out infinite;
+    }
+
+    .splash-subtitle {
+      color: #264d66;
+      font-size: clamp(1rem, 3.2vw, 1.18rem);
+      font-weight: 700;
+      letter-spacing: 0.2px;
+      opacity: 0.92;
+    }
+
+    .splash-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 18px 36px;
+      border: none;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #ffffff, #f2f9fc);
+      color: #1f4f6b;
+      font-family: inherit;
+      font-size: clamp(1.1rem, 4vw, 1.32rem);
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 18px 36px rgba(31, 79, 107, 0.24), inset 0 1px 0 #fff;
+      animation: pulseGlow 2.2s ease-in-out infinite;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .splash-btn:hover {
+      transform: translateY(-3px) scale(1.03);
+    }
+
+    .splash-btn:active {
+      transform: scale(0.97);
+    }
+
+    .splash-note {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #35637e;
+      opacity: 0.85;
+    }
+
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0) rotate(-2deg); }
+      50%      { transform: translateY(-10px) rotate(2deg); }
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 18px 36px rgba(31, 79, 107, 0.22), 0 0 0 0 rgba(255, 255, 255, 0.65); }
+      50%      { box-shadow: 0 22px 42px rgba(31, 79, 107, 0.28), 0 0 0 14px rgba(255, 255, 255, 0); }
+    }
+
+    /* Main stage wrapper */
+    .stage-root {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: calc(100dvh - 40px);
+    }
+
+    /* Centered white card (Stages 1, 3, 4) */
+    .card {
+      width: min(92vw, 460px);
+      background: var(--card-bg);
+      border-radius: var(--radius-card);
+      box-shadow: var(--card-shadow);
+      padding: 36px 28px 32px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 22px;
+      border: 2px solid rgba(255, 255, 255, 0.85);
+      transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .card.is-hidden {
+      display: none;
+    }
+
+    .card.fade-out {
+      opacity: 0;
+      transform: scale(0.86) translateY(20px);
+      pointer-events: none;
+    }
+
+    .card.fade-in {
+      animation: cardEnter 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @keyframes cardEnter {
+      from {
+        opacity: 0;
+        transform: scale(0.88) translateY(24px);
+      }
+      to {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    .cat-frame {
+      width: 200px;
+      height: 200px;
+      border-radius: 24px;
+      overflow: hidden;
+      background: #e9f5fa;
+      box-shadow: 0 12px 28px rgba(34, 87, 122, 0.14);
+      border: 4px solid #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .cat-frame.is-hidden {
+      display: none;
+    }
+
+    .tiktok-wrap {
+      display: none;
+      width: min(100%, 270px);
+      aspect-ratio: 9 / 14;
+      max-height: 44dvh;
+      border-radius: 20px;
+      overflow: hidden;
+      background: #0f172a;
+      border: 3px solid #fff;
+      box-shadow: 0 14px 32px rgba(34, 87, 122, 0.22);
+      flex-shrink: 0;
+    }
+
+    .tiktok-wrap.active {
+      display: block;
+    }
+
+    .tiktok-wrap iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+
+    .cat-frame.celebrate {
+      background: #fff0f5;
+      box-shadow: 0 16px 36px rgba(235, 94, 145, 0.28);
+      animation: happyWiggle 1.8s ease-in-out infinite;
+    }
+
+    @keyframes happyWiggle {
+      0%, 100% { transform: scale(1) rotate(-1.5deg); }
+      50%      { transform: scale(1.04) rotate(1.5deg); }
+    }
+
+    .cat-gif {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .card-title {
+      font-family: 'Quicksand', 'Nunito', sans-serif;
+      font-size: clamp(1.65rem, 6vw, 2.2rem);
+      font-weight: 800;
+      line-height: 1.25;
+      color: var(--text-main);
+      letter-spacing: -0.3px;
+    }
+
+    .card-title.sad-pulse {
+      animation: softPulse 2.6s ease-in-out infinite;
+    }
+
+    @keyframes softPulse {
+      0%, 100% { transform: scale(1); }
+      50%      { transform: scale(1.02); }
+    }
+
+    /* Action buttons */
+    .btn-row {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 4px;
+    }
+
+    .btn-row.is-hidden {
+      display: none;
+    }
+
+    .btn {
+      min-width: 142px;
+      padding: 14px 26px;
+      border: none;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #fff;
+      cursor: pointer;
+      letter-spacing: 0.2px;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, filter 0.2s ease;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: manipulation;
+    }
+
+    .btn:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+      transform: none !important;
+    }
+
+    .btn-accept {
+      background: linear-gradient(135deg, var(--accept-1), var(--accept-2));
+      box-shadow: 0 10px 22px var(--accept-shadow);
+    }
+
+    .btn-accept:hover:not(:disabled) {
+      transform: translateY(-3px) scale(1.03);
+      box-shadow: 0 14px 28px rgba(39, 174, 96, 0.44);
+    }
+
+    .btn-accept:active:not(:disabled) {
+      transform: translateY(0) scale(0.97);
+    }
+
+    .btn-reject {
+      background: linear-gradient(135deg, var(--reject-1), var(--reject-2));
+      box-shadow: 0 10px 22px var(--reject-shadow);
+    }
+
+    .btn-reject:hover:not(:disabled) {
+      transform: translateY(-3px) scale(1.03);
+      box-shadow: 0 14px 28px rgba(231, 76, 60, 0.42);
+    }
+
+    .btn-reject:active:not(:disabled) {
+      transform: translateY(0) scale(0.97);
+    }
+
+    /* Runaway button floating mode */
+    .btn-reject.is-floating {
+      position: fixed;
+      z-index: 850;
+      margin: 0;
+      transition: left 0.2s cubic-bezier(0.22, 1, 0.36, 1), top 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease;
+      box-shadow: 0 14px 30px rgba(231, 76, 60, 0.42);
+    }
+
+    .btn-spacer {
+      display: none;
+      min-width: 142px;
+      height: 50px;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .btn-spacer.active {
+      display: inline-block;
+    }
+
+    /* Stage 4: Discord invite box */
+    .discord-box {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      margin-top: 4px;
+      animation: cardEnter 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
+    }
+
+    .discord-box.active {
+      display: flex;
+    }
+
+    .discord-btn {
+      width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 16px 24px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, var(--discord-1), var(--discord-2));
+      color: #fff;
+      text-decoration: none;
+      font-size: 1.08rem;
+      font-weight: 800;
+      box-shadow: 0 14px 28px var(--discord-shadow);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .discord-btn:hover {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 18px 34px rgba(88, 101, 242, 0.48);
+    }
+
+    .discord-btn:active {
+      transform: scale(0.98);
+    }
+
+    .discord-link-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: #eef0ff;
+      color: #4752c4;
+      font-size: 0.88rem;
+      font-weight: 700;
+      text-decoration: none;
+      word-break: break-all;
+      border: 1px solid rgba(88, 101, 242, 0.22);
+      transition: background 0.2s ease;
+    }
+
+    .discord-link-pill:hover {
+      background: #e2e5ff;
+    }
+
+    /* Stage 2: Trash can & photo destruction arena */
+    .stage2 {
+      width: min(94vw, 840px);
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-radius: var(--radius-card);
+      box-shadow: var(--card-shadow);
+      border: 2px solid rgba(255, 255, 255, 0.86);
+      padding: 32px 24px 30px;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 26px;
+      text-align: center;
+      overflow: visible;
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+
+    .stage2.active {
+      display: flex;
+      animation: cardEnter 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .stage2.fade-out {
+      opacity: 0;
+      transform: scale(0.92) translateY(16px);
+      pointer-events: none;
+    }
+
+    .stage2-title {
+      font-family: 'Quicksand', 'Nunito', sans-serif;
+      font-size: clamp(1.38rem, 4.8vw, 2rem);
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.3;
+    }
+
+    .arena {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+      min-height: 220px;
+      position: relative;
+      overflow: visible;
+      padding: 8px 4px;
+    }
+
+    /* Trash Can on Left */
+    .trash-zone {
+      flex: 0 0 156px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      z-index: 5;
+    }
+
+    .trash-can-wrap {
+      width: 144px;
+      height: 170px;
+      transform-origin: center bottom;
+      opacity: 0;
+      transform: translateY(-260px);
+    }
+
+    .trash-can-wrap.dropped {
+      opacity: 1;
+      transform: translateY(0);
+      animation: trashDropBounce 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .trash-can-wrap.gulp {
+      animation: trashGulp 0.32s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+    }
+
+    .trash-can-wrap.exit-left {
+      opacity: 1;
+      transition: transform 0.85s cubic-bezier(0.55, 0.05, 0.67, 0.19), opacity 0.85s ease;
+      transform: translateX(-120vw) rotate(-18deg) !important;
+      opacity: 0.15;
+    }
+
+    .trash-svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      filter: drop-shadow(0 16px 20px rgba(44, 62, 80, 0.22));
+    }
+
+    .trash-lid {
+      transform-origin: 28px 48px;
+      transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .trash-can-wrap.open .trash-lid {
+      transform: rotate(-48deg) translate(-8px, -10px);
+    }
+
+    @keyframes trashDropBounce {
+      0% {
+        opacity: 0;
+        transform: translateY(-280px) scale(0.88);
+      }
+      45% {
+        opacity: 1;
+        transform: translateY(0) scale(1.06, 0.9);
+      }
+      62% {
+        transform: translateY(-34px) scale(0.96, 1.05);
+      }
+      78% {
+        transform: translateY(0) scale(1.03, 0.96);
+      }
+      90% {
+        transform: translateY(-10px) scale(0.99, 1.01);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes trashGulp {
+      0%   { transform: scale(1); }
+      45%  { transform: scale(1.13, 0.88) rotate(-4deg); }
+      100% { transform: scale(1) rotate(0); }
+    }
+
+    /* Photos Grid on Right */
+    .photos-grid {
+      flex: 1;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      align-items: center;
+      overflow: visible;
+      position: relative;
+      z-index: 8;
+    }
+
+    .photo-card {
+      background: #fff;
+      padding: 8px 8px 22px;
+      border-radius: 14px;
+      box-shadow: 0 12px 24px rgba(34, 87, 122, 0.16);
+      border: 1.5px solid #edf4f7;
+      position: relative;
+      transform-origin: center center;
+      transition: transform 0.78s cubic-bezier(0.5, -0.18, 0.72, 0.42), opacity 0.78s ease;
+      will-change: transform, opacity;
+    }
+
+    .photo-card:nth-child(1) { transform: rotate(-4deg); }
+    .photo-card:nth-child(2) { transform: rotate(2.5deg); }
+    .photo-card:nth-child(3) { transform: rotate(-2deg); }
+
+    .photo-card img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      object-position: center;
+      border-radius: 9px;
+      display: block;
+      background: #f0effa;
+    }
+
+    .photo-caption {
+      position: absolute;
+      bottom: 5px;
+      left: 0;
+      right: 0;
+      font-size: 0.7rem;
+      font-weight: 800;
+      color: #6b7d8e;
+      text-align: center;
+      letter-spacing: 0.2px;
+    }
+
+    .photo-card.is-trashed {
+      pointer-events: none;
+    }
+
+    /* Celebratory confetti / hearts layer */
+    .confetti-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 900;
+      overflow: hidden;
+    }
+
+    .confetti-piece {
+      position: fixed;
+      top: -40px;
+      user-select: none;
+      will-change: transform, opacity;
+      animation: confettiFall linear forwards;
+    }
+
+    @keyframes confettiFall {
+      0% {
+        transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+        opacity: 1;
+      }
+      85% {
+        opacity: 1;
+      }
+      100% {
+        transform: translate3d(var(--drift-x, 40px), 112vh, 0) rotate(var(--spin, 540deg)) scale(0.85);
+        opacity: 0;
+      }
+    }
+
+    /* Responsive adjustments for mobile */
+    @media (max-width: 640px) {
+      .card {
+        padding: 30px 20px 26px;
+        gap: 18px;
+        border-radius: 26px;
+      }
+
+      .cat-frame {
+        width: 170px;
+        height: 170px;
+      }
+
+      .tiktok-wrap {
+        width: min(100%, 240px);
+        max-height: 46dvh;
+      }
+
+      .btn {
+        min-width: 126px;
+        padding: 13px 20px;
+        font-size: 0.98rem;
+      }
+
+      .btn-spacer {
+        min-width: 126px;
+      }
+
+      .stage2 {
+        padding: 24px 14px 24px;
+        gap: 20px;
+        border-radius: 26px;
+      }
+
+      .arena {
+        gap: 12px;
+        min-height: 155px;
+      }
+
+      .trash-zone {
+        flex: 0 0 88px;
+      }
+
+      .trash-can-wrap {
+        width: 84px;
+        height: 102px;
+      }
+
+      .photos-grid {
+        gap: 8px;
+      }
+
+      .photo-card {
+        padding: 4px 4px 16px;
+        border-radius: 10px;
+      }
+
+      .photo-card img {
+        border-radius: 6px;
+      }
+
+      .photo-caption {
+        font-size: 0.56rem;
+        bottom: 3px;
+      }
+
+      .audio-toggle {
+        top: 12px;
+        right: 12px;
+        padding: 8px 13px;
+        font-size: 0.82rem;
+      }
+    }
+
+    @media (max-width: 375px) {
+      .trash-zone {
+        flex: 0 0 74px;
+      }
+      .trash-can-wrap {
+        width: 72px;
+        height: 88px;
+      }
+      .photos-grid {
+        gap: 6px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Repeating soft sad/happy emoji background -->
+  <div class="emoji-bg" aria-hidden="true"></div>
+
+  <!-- Hidden YouTube Player Host -->
+  <div id="yt-player-host" aria-hidden="true">
+    <div id="yt-player"></div>
+  </div>
+
+  <!-- Top-right Mute/Unmute Toggle -->
+  <button id="audioToggle" class="audio-toggle" type="button" aria-label="Sesi aç veya kapat" aria-pressed="false">
+    <span id="audioIcon" aria-hidden="true">🔇</span>
+    <span class="eq-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+    <span id="audioLabel">Müzik</span>
+  </button>
+
+  <!-- Splash Welcome Overlay -->
+  <div id="splashOverlay" class="splash-overlay" role="dialog" aria-modal="true" aria-label="Karşılama ekranı">
+    <div class="splash-badge" aria-hidden="true">💌</div>
+    <p class="splash-subtitle">Sana söylemek istediğim bir şey var...</p>
+    <button id="openMessageBtn" class="splash-btn" type="button">Mesajı Aç 🎵</button>
+    <p class="splash-note">♫ Göksel — Sen Orda Yoksun</p>
+  </div>
+
+  <!-- Main Experience -->
+  <main class="stage-root">
+    <!-- Stages 1, 3, 4: Shared Centered White Card -->
+    <section id="mainCard" class="card fade-in" aria-live="polite">
+      <div id="catFrame" class="cat-frame">
+        <img id="catGif" class="cat-gif" src="" alt="Ağlayan kedi" />
+      </div>
+
+      <h1 id="cardTitle" class="card-title sad-pulse">Özür dilerim...</h1>
+
+      <!-- Stage 3: TikTok Embed -->
+      <div id="tiktokWrap" class="tiktok-wrap">
+        <iframe
+          id="tiktokIframe"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; fullscreen; gyroscope; picture-in-picture; web-share"
+          allowfullscreen
+          referrerpolicy="strict-origin-when-cross-origin"
+          title="Evine geri dön yabalak">
+        </iframe>
+      </div>
+
+      <div id="cardButtons" class="btn-row">
+        <button id="acceptBtn" class="btn btn-accept" type="button">Kabul Et</button>
+        <button id="rejectBtn" class="btn btn-reject" type="button">Kabul Etme</button>
+        <span id="rejectSpacer" class="btn-spacer" aria-hidden="true"></span>
+      </div>
+
+      <!-- Stage 4: Discord Invite Box -->
+      <div id="discordBox" class="discord-box">
+        <a id="discordMainBtn" class="discord-btn" href="https://discord.gg/DrJSvVM7G" target="_blank" rel="noopener noreferrer">
+          <svg width="26" height="20" viewBox="0 0 127.14 96.36" fill="currentColor" aria-hidden="true">
+            <path d="M107.7,8.07A105.15,105.15,0,0,0,81.47,0a72.06,72.06,0,0,0-3.36,6.83A97.68,97.68,0,0,0,49,6.83,72.37,72.37,0,0,0,45.64,0,105.89,105.89,0,0,0,19.39,8.09C2.79,32.65-1.71,56.6.54,80.21h0A105.73,105.73,0,0,0,32.71,96.36,77.7,77.7,0,0,0,39.6,85.25a68.42,68.42,0,0,1-10.85-5.18c.91-.66,1.8-1.34,2.66-2a75.57,75.57,0,0,0,64.32,0c.87.71,1.76,1.39,2.66,2a68.68,68.68,0,0,1-10.87,5.19,77,77,0,0,0,6.89,11.1A105.25,105.25,0,0,0,126.6,80.22h0C129.24,52.84,122.09,29.11,107.7,8.07ZM42.45,65.69C36.18,65.69,31,60,31,53s5-12.74,11.43-12.74S54,46,53.89,53,48.84,65.69,42.45,65.69Zm42.24,0C78.41,65.69,73.25,60,73.25,53s5-12.74,11.44-12.74S96.23,46,96.12,53,91.08,65.69,84.69,65.69Z"/>
+          </svg>
+          <span>Discord'da Buluşalım</span>
+        </a>
+        <a class="discord-link-pill" href="https://discord.gg/DrJSvVM7G" target="_blank" rel="noopener noreferrer">
+          https://discord.gg/DrJSvVM7G
+        </a>
+      </div>
+    </section>
+
+    <!-- Stage 2: Trash Can & Photo Destruction Scene -->
+    <section id="stage2" class="stage2" aria-live="polite" aria-hidden="true">
+      <h2 class="stage2-title">Tüm o üzümlü resimleri sileceğim...</h2>
+
+      <div class="arena">
+        <!-- Left: Large SVG Trash Can with animated lid -->
+        <div class="trash-zone">
+          <div id="trashCanWrap" class="trash-can-wrap">
+            <svg id="trashSvg" class="trash-svg" viewBox="0 0 140 164" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Çöp kovası">
+              <!-- Inner dark mouth -->
+              <ellipse cx="70" cy="54" rx="44" ry="9" fill="#34495e"/>
+              <!-- Can body -->
+              <path d="M27 54 L36 146 C36.7 152.5 42.1 157 48.6 157 H91.4 C97.9 157 103.3 152.5 104 146 L113 54 Z" fill="url(#canBodyGrad)" stroke="#526576" stroke-width="3.5" stroke-linejoin="round"/>
+              <!-- Highlight & vertical grooves -->
+              <path d="M46 68 L51 142" stroke="#dce6ee" stroke-width="5" stroke-linecap="round" opacity="0.6"/>
+              <path d="M70 68 L70 144" stroke="#62788a" stroke-width="5" stroke-linecap="round" opacity="0.55"/>
+              <path d="M94 68 L89 142" stroke="#62788a" stroke-width="5" stroke-linecap="round" opacity="0.45"/>
+              <!-- Subtle shine -->
+              <path d="M35 62 L41 138" stroke="#ffffff" stroke-width="4" stroke-linecap="round" opacity="0.45"/>
+              <!-- Animated Lid -->
+              <g class="trash-lid">
+                <path d="M56 38 C56 31.5 61 27 67 27 H73 C79 27 84 31.5 84 38" stroke="#526576" stroke-width="6" stroke-linecap="round"/>
+                <rect x="20" y="38" width="100" height="16" rx="8" fill="url(#canLidGrad)" stroke="#526576" stroke-width="3.5"/>
+                <rect x="30" y="42" width="38" height="4" rx="2" fill="#ffffff" opacity="0.5"/>
+              </g>
+              <defs>
+                <linearGradient id="canBodyGrad" x1="27" y1="54" x2="113" y2="154" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#c3d2de"/>
+                  <stop offset="48%" stop-color="#9bb0c1"/>
+                  <stop offset="100%" stop-color="#7a90a2"/>
+                </linearGradient>
+                <linearGradient id="canLidGrad" x1="20" y1="38" x2="120" y2="54" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#d5e2ec"/>
+                  <stop offset="100%" stop-color="#8fa6b8"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Right: 3 Photos -->
+        <div class="photos-grid">
+          <figure class="photo-card" data-photo-index="0">
+            <img class="grape-photo" src="uzumlu1.jpg" data-label="uzumlu1.jpg" data-variant="0" alt="Üzümlü anı 1" />
+            <figcaption class="photo-caption" aria-hidden="true"></figcaption>
+          </figure>
+          <figure class="photo-card" data-photo-index="1">
+            <img class="grape-photo" src="uzumlu2.jpg" data-label="uzumlu2.jpg" data-variant="1" alt="Üzümlü anı 2" />
+            <figcaption class="photo-caption" aria-hidden="true"></figcaption>
+          </figure>
+          <figure class="photo-card" data-photo-index="2">
+            <img class="grape-photo" src="uzumlu3.jpg" data-label="uzumlu3.jpg" data-variant="2" alt="Üzümlü anı 3" />
+            <figcaption class="photo-caption" aria-hidden="true"></figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button id="stage2AcceptBtn" class="btn btn-accept" type="button">Kabul Et</button>
+        <button id="stage2RejectBtn" class="btn btn-reject" type="button">Kabul Etme</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Confetti / Hearts Burst Layer -->
+  <div id="confettiLayer" class="confetti-layer" aria-hidden="true"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* =====================================================
+         1. SVG Fallback Artwork (Zero Broken Images Guarantee)
+         ===================================================== */
+      const CRYING_CAT_SVG = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(`
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+          <rect width="240" height="240" fill="#e5f4fb"/>
+          <circle cx="120" cy="128" r="76" fill="#d3ebf7"/>
+          <polygon points="62,92 78,44 108,78" fill="#ffffff" stroke="#536b7e" stroke-width="5" stroke-linejoin="round"/>
+          <polygon points="73,86 81,58 98,79" fill="#f7c6cf"/>
+          <polygon points="178,92 162,44 132,78" fill="#ffffff" stroke="#536b7e" stroke-width="5" stroke-linejoin="round"/>
+          <polygon points="167,86 159,58 142,79" fill="#f7c6cf"/>
+          <ellipse cx="120" cy="134" rx="68" ry="58" fill="#ffffff" stroke="#536b7e" stroke-width="5"/>
+          <ellipse cx="93" cy="126" rx="13" ry="15" fill="#2b3c4b"/>
+          <ellipse cx="147" cy="126" rx="13" ry="15" fill="#2b3c4b"/>
+          <circle cx="88" cy="120" r="5" fill="#fff"/>
+          <circle cx="142" cy="120" r="5" fill="#fff"/>
+          <circle cx="98" cy="133" r="3" fill="#b7e7fb"/>
+          <circle cx="152" cy="133" r="3" fill="#b7e7fb"/>
+          <path d="M84 140 Q76 168 83 186 Q90 194 94 182 Q98 166 93 141 Z" fill="#6cc8f0"/>
+          <path d="M156 140 Q164 168 157 186 Q150 194 146 182 Q142 166 147 141 Z" fill="#6cc8f0"/>
+          <path d="M113 143 Q120 150 127 143" fill="#f29cb0" stroke="#536b7e" stroke-width="3" stroke-linecap="round"/>
+          <path d="M104 162 Q120 148 136 162" fill="none" stroke="#536b7e" stroke-width="4.5" stroke-linecap="round"/>
+          <path d="M77 104 L98 99" stroke="#536b7e" stroke-width="4" stroke-linecap="round"/>
+          <path d="M163 104 L142 99" stroke="#536b7e" stroke-width="4" stroke-linecap="round"/>
+          <ellipse cx="72" cy="144" rx="10" ry="6" fill="#f9d1d9" opacity="0.8"/>
+          <ellipse cx="168" cy="144" rx="10" ry="6" fill="#f9d1d9" opacity="0.8"/>
+        </svg>
+      `);
+
+      const HAPPY_CAT_SVG = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(`
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+          <rect width="240" height="240" fill="#fff0f6"/>
+          <circle cx="120" cy="128" r="78" fill="#ffe1ed"/>
+          <text x="48" y="64" font-size="26">💖</text>
+          <text x="170" y="66" font-size="24">✨</text>
+          <text x="182" y="180" font-size="22">💕</text>
+          <polygon points="62,92 78,44 108,78" fill="#ffffff" stroke="#536b7e" stroke-width="5" stroke-linejoin="round"/>
+          <polygon points="73,86 81,58 98,79" fill="#f7b7c6"/>
+          <polygon points="178,92 162,44 132,78" fill="#ffffff" stroke="#536b7e" stroke-width="5" stroke-linejoin="round"/>
+          <polygon points="167,86 159,58 142,79" fill="#f7b7c6"/>
+          <ellipse cx="120" cy="134" rx="68" ry="58" fill="#ffffff" stroke="#536b7e" stroke-width="5"/>
+          <path d="M80 128 Q93 112 106 128" fill="none" stroke="#2b3c4b" stroke-width="6" stroke-linecap="round"/>
+          <path d="M134 128 Q147 112 160 128" fill="none" stroke="#2b3c4b" stroke-width="6" stroke-linecap="round"/>
+          <path d="M113 141 Q120 148 127 141" fill="#f29cb0" stroke="#536b7e" stroke-width="3" stroke-linecap="round"/>
+          <path d="M104 152 Q120 168 136 152" fill="none" stroke="#536b7e" stroke-width="4.5" stroke-linecap="round"/>
+          <ellipse cx="73" cy="144" rx="12" ry="7" fill="#ffb3c6" opacity="0.88"/>
+          <ellipse cx="167" cy="144" rx="12" ry="7" fill="#ffb3c6" opacity="0.88"/>
+        </svg>
+      `);
+
+      function createGrapePlaceholderSvg(label, variant) {
+        const palettes = [
+          { bg1: '#f3e8ff', bg2: '#d8b4fe', g1: '#8b5cf6', g2: '#6d28d9', leaf: '#22c55e', badge: '#5b21b6' },
+          { bg1: '#fae8ff', bg2: '#e9d5ff', g1: '#a855f7', g2: '#7e22ce', leaf: '#16a34a', badge: '#6b21a8' },
+          { bg1: '#ede9fe', bg2: '#c4b5fd', g1: '#7c3aed', g2: '#5b21b6', leaf: '#10b981', badge: '#4c1d95' }
+        ];
+        const p = palettes[variant % palettes.length];
+        const svg = `
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 250">
+            <defs>
+              <linearGradient id="bg${variant}" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="${p.bg1}"/>
+                <stop offset="100%" stop-color="${p.bg2}"/>
+              </linearGradient>
+              <radialGradient id="gr${variant}" cx="35%" cy="30%" r="65%">
+                <stop offset="0%" stop-color="#f5f3ff" stop-opacity="0.85"/>
+                <stop offset="35%" stop-color="${p.g1}"/>
+                <stop offset="100%" stop-color="${p.g2}"/>
+              </radialGradient>
+            </defs>
+            <rect width="200" height="250" rx="12" fill="url(#bg${variant})"/>
+            <circle cx="34" cy="40" r="18" fill="#ffffff" opacity="0.35"/>
+            <circle cx="170" cy="196" r="26" fill="#ffffff" opacity="0.28"/>
+            <path d="M100 54 C100 40 108 32 116 30" fill="none" stroke="#6b4f3a" stroke-width="6" stroke-linecap="round"/>
+            <path d="M98 54 C76 48 64 62 66 76 C84 76 96 68 98 54 Z" fill="${p.leaf}"/>
+            <path d="M103 52 C122 44 138 56 136 72 C120 72 108 66 103 52 Z" fill="${p.leaf}" opacity="0.85"/>
+            <circle cx="80" cy="96" r="18" fill="url(#gr${variant})"/>
+            <circle cx="100" cy="96" r="18" fill="url(#gr${variant})"/>
+            <circle cx="120" cy="96" r="18" fill="url(#gr${variant})"/>
+            <circle cx="89" cy="122" r="18" fill="url(#gr${variant})"/>
+            <circle cx="111" cy="122" r="18" fill="url(#gr${variant})"/>
+            <circle cx="100" cy="148" r="18" fill="url(#gr${variant})"/>
+            <rect x="30" y="196" width="140" height="30" rx="15" fill="#ffffff" opacity="0.86"/>
+            <text x="100" y="216" font-family="Nunito, system-ui, sans-serif" font-size="14" font-weight="800" fill="${p.badge}" text-anchor="middle">${label}</text>
+          </svg>
+        `;
+        return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+      }
+
+      const CRYING_CAT_SOURCES = [
+        'https://media.tenor.com/846CCau46-gAAAAM/crying-cat-sad-cat.gif',
+        'https://media2.giphy.com/media/v1.Y2lkPTZjMDliOTUyeHZqcG9oZGw2dzNvdW9wanA3dTd6aW9vOXRsdjJna3N2NnpubTY3MyZlcD12MV9naWZzX3NlYXJjaCZjdD1n/62bRBJV1ccA9nyLmKy/giphy.gif',
+        CRYING_CAT_SVG
+      ];
+
+      const HAPPY_CAT_SOURCES = [
+        'https://media.tenor.com/fitGu2TwtHoAAAAM/cat-hyppy.gif',
+        'https://media.tenor.com/WsWej1C3ePYAAAAM/yippee-cat-kitty.gif',
+        HAPPY_CAT_SVG
+      ];
+
+      function setImageWithFallback(imgEl, sources, altText) {
+        let idx = 0;
+        imgEl.alt = altText;
+        imgEl.onerror = function () {
+          idx += 1;
+          if (idx < sources.length) {
+            imgEl.src = sources[idx];
+          } else {
+            imgEl.onerror = null;
+          }
+        };
+        imgEl.src = sources[0];
+      }
+
+      /* Setup grape photo placeholder fallbacks */
+      document.querySelectorAll('.grape-photo').forEach(function (img) {
+        const label = img.getAttribute('data-label') || 'uzumlu.jpg';
+        const variant = parseInt(img.getAttribute('data-variant') || '0', 10);
+        img.addEventListener('error', function onPhotoError() {
+          img.removeEventListener('error', onPhotoError);
+          img.src = createGrapePlaceholderSvg(label, variant);
+        });
+      });
+
+      /* =====================================================
+         2. Background Music — Göksel "Sen Orda Yoksun" (YouTube API)
+         ===================================================== */
+      const YT_VIDEO_ID = 'nV3WxRi3dgE';
+      const TIKTOK_VIDEO_ID = '7629570330008276244';
+      const NORMAL_VOLUME = 80;
+      const DUCKED_VOLUME = 5;
+      let currentTargetVolume = NORMAL_VOLUME;
+      let tiktokPlaying = false;
+      let ytPlayer = null;
+      let ytReady = false;
+      let fallbackIframe = null;
+      let musicStarted = false;
+      let isMuted = false;
+
+      const audioToggleBtn = document.getElementById('audioToggle');
+      const audioIcon = document.getElementById('audioIcon');
+      const audioLabel = document.getElementById('audioLabel');
+
+      function setMusicVolume(targetVol) {
+        currentTargetVolume = targetVol;
+        if (ytReady && ytPlayer && !isMuted) {
+          try {
+            ytPlayer.setVolume(targetVol);
+          } catch (_) {}
+        }
+      }
+
+      function updateAudioUI() {
+        const activelyPlaying = musicStarted && !isMuted;
+        audioIcon.textContent = activelyPlaying ? '🔊' : '🔇';
+        audioLabel.textContent = activelyPlaying ? 'Çalıyor' : 'Sessiz';
+        audioToggleBtn.classList.toggle('playing', activelyPlaying);
+        audioToggleBtn.setAttribute('aria-pressed', activelyPlaying ? 'true' : 'false');
+      }
+
+      function loadYouTubeAPI() {
+        if (window.YT && window.YT.Player) {
+          initYTPlayer();
+          return;
+        }
+        const tag = document.createElement('script');
+        tag.src = 'https://www.youtube.com/iframe_api';
+        tag.async = true;
+        document.head.appendChild(tag);
+      }
+
+      window.onYouTubeIframeAPIReady = function () {
+        initYTPlayer();
+      };
+
+      function initYTPlayer() {
+        if (ytPlayer || !(window.YT && window.YT.Player)) return;
+        try {
+          ytPlayer = new YT.Player('yt-player', {
+            height: '200',
+            width: '200',
+            videoId: YT_VIDEO_ID,
+            playerVars: {
+              autoplay: 0,
+              controls: 0,
+              disablekb: 1,
+              fs: 0,
+              loop: 1,
+              playlist: YT_VIDEO_ID,
+              playsinline: 1,
+              rel: 0,
+              modestbranding: 1
+            },
+            events: {
+              onReady: function () {
+                ytReady = true;
+                if (musicStarted && !isMuted) {
+                  try {
+                    ytPlayer.unMute();
+                    ytPlayer.setVolume(currentTargetVolume);
+                    ytPlayer.playVideo();
+                  } catch (_) {}
+                }
+              },
+              onStateChange: function (event) {
+                if (event.data === YT.PlayerState.ENDED) {
+                  try {
+                    ytPlayer.playVideo();
+                  } catch (_) {}
+                }
+              }
+            }
+          });
+        } catch (_) {}
+      }
+
+      function injectFallbackIframe(autoplay) {
+        const host = document.getElementById('yt-player-host');
+        if (!host) return;
+        if (fallbackIframe) fallbackIframe.remove();
+        if (!autoplay) {
+          fallbackIframe = null;
+          return;
+        }
+        const iframe = document.createElement('iframe');
+        iframe.width = '200';
+        iframe.height = '200';
+        iframe.allow = 'autoplay; encrypted-media';
+        iframe.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+        iframe.title = 'Göksel - Sen Orda Yoksun';
+        iframe.src =
+          'https://www.youtube.com/embed/' +
+          YT_VIDEO_ID +
+          '?autoplay=1&loop=1&playlist=' +
+          YT_VIDEO_ID +
+          '&controls=0&playsinline=1&rel=0';
+        host.innerHTML = '';
+        host.appendChild(iframe);
+        fallbackIframe = iframe;
+      }
+
+      function startMusic() {
+        musicStarted = true;
+        isMuted = false;
+        updateAudioUI();
+
+        if (ytReady && ytPlayer) {
+          try {
+            ytPlayer.unMute();
+            ytPlayer.setVolume(currentTargetVolume);
+            ytPlayer.playVideo();
+          } catch (_) {}
+          return;
+        }
+
+        // Wait briefly for IFrame API; if unavailable (e.g. file://), use direct embed fallback
+        setTimeout(function () {
+          if (!musicStarted || isMuted) return;
+          if (ytReady && ytPlayer) {
+            try {
+              ytPlayer.unMute();
+              ytPlayer.setVolume(currentTargetVolume);
+              ytPlayer.playVideo();
+            } catch (_) {}
+          } else {
+            injectFallbackIframe(true);
+          }
+        }, 1200);
+      }
+
+      function toggleAudio() {
+        if (!musicStarted) {
+          startMusic();
+          return;
+        }
+        isMuted = !isMuted;
+        if (ytReady && ytPlayer) {
+          try {
+            if (isMuted) {
+              ytPlayer.mute();
+            } else {
+              ytPlayer.unMute();
+              ytPlayer.setVolume(currentTargetVolume);
+              ytPlayer.playVideo();
+            }
+          } catch (_) {}
+        } else {
+          injectFallbackIframe(!isMuted);
+        }
+        updateAudioUI();
+      }
+
+      audioToggleBtn.addEventListener('click', toggleAudio);
+      loadYouTubeAPI();
+      updateAudioUI();
+
+      /* =====================================================
+         3. Stage State Machine & DOM References
+         ===================================================== */
+      const splashOverlay = document.getElementById('splashOverlay');
+      const openMessageBtn = document.getElementById('openMessageBtn');
+
+      const mainCard = document.getElementById('mainCard');
+      const catFrame = document.getElementById('catFrame');
+      const catGif = document.getElementById('catGif');
+      const cardTitle = document.getElementById('cardTitle');
+      const tiktokWrap = document.getElementById('tiktokWrap');
+      const tiktokIframe = document.getElementById('tiktokIframe');
+      const cardButtons = document.getElementById('cardButtons');
+      const acceptBtn = document.getElementById('acceptBtn');
+      const rejectBtn = document.getElementById('rejectBtn');
+      const rejectSpacer = document.getElementById('rejectSpacer');
+      const discordBox = document.getElementById('discordBox');
+
+      const stage2 = document.getElementById('stage2');
+      const trashCanWrap = document.getElementById('trashCanWrap');
+      const stage2AcceptBtn = document.getElementById('stage2AcceptBtn');
+      const stage2RejectBtn = document.getElementById('stage2RejectBtn');
+      const photoCards = Array.from(document.querySelectorAll('.photo-card'));
+      const confettiLayer = document.getElementById('confettiLayer');
+
+      let currentStage = 1;
+      let stage2Animating = false;
+      let rejectFloating = false;
+      let lastDodgeX = null;
+      let lastDodgeY = null;
+      let lastDodgeTime = 0;
+
+      /* TikTok Player v1 postMessage listener for automatic music ducking */
+      window.addEventListener('message', function (event) {
+        if (event.origin !== 'https://www.tiktok.com') return;
+        let data = event.data;
+        if (typeof data === 'string') {
+          try {
+            data = JSON.parse(data);
+          } catch (_) {
+            return;
+          }
+        }
+        if (!data || !data['x-tiktok-player']) return;
+        if (data.type === 'onStateChange') {
+          if (data.value === 1) {
+            tiktokPlaying = true;
+            setMusicVolume(DUCKED_VOLUME);
+          } else if (data.value === 2 || data.value === 0) {
+            tiktokPlaying = false;
+            setMusicVolume(NORMAL_VOLUME);
+          }
+        }
+      });
+
+      /* Backup ducking trigger when user interacts directly with TikTok iframe */
+      window.addEventListener('blur', function () {
+        if (currentStage === 3 && document.activeElement === tiktokIframe) {
+          tiktokPlaying = true;
+          setMusicVolume(DUCKED_VOLUME);
+        }
+      });
+
+      // Initial crying cat GIF
+      setImageWithFallback(catGif, CRYING_CAT_SOURCES, 'Ağlayan kedi');
+
+      /* Splash click handler */
+      function dismissSplash() {
+        if (splashOverlay.classList.contains('hidden')) return;
+        splashOverlay.classList.add('hidden');
+        startMusic();
+      }
+
+      openMessageBtn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        dismissSplash();
+      });
+      splashOverlay.addEventListener('click', dismissSplash);
+
+      /* =====================================================
+         4. Stage Transitions
+         ===================================================== */
+      function enterStage2() {
+        if (currentStage !== 1) return;
+        currentStage = 2;
+
+        mainCard.classList.remove('fade-in');
+        mainCard.classList.add('fade-out');
+
+        setTimeout(function () {
+          mainCard.classList.add('is-hidden');
+          mainCard.classList.remove('fade-out');
+
+          stage2.setAttribute('aria-hidden', 'false');
+          stage2.classList.add('active');
+          stage2AcceptBtn.disabled = false;
+          stage2RejectBtn.disabled = false;
+
+          // Trigger trash can drop-bounce right as Stage 2 appears
+          requestAnimationFrame(function () {
+            trashCanWrap.classList.add('dropped');
+          });
+        }, 430);
+      }
+
+      function runStage2Destruction() {
+        if (stage2Animating) return;
+        stage2Animating = true;
+        stage2AcceptBtn.disabled = true;
+        stage2RejectBtn.disabled = true;
+
+        // Open trash can lid
+        trashCanWrap.classList.remove('dropped');
+        trashCanWrap.style.opacity = '1';
+        trashCanWrap.style.transform = 'translateY(0)';
+        trashCanWrap.classList.add('open');
+
+        // Measure trash can mouth target coordinates
+        const trashRect = trashCanWrap.getBoundingClientRect();
+        const targetX = trashRect.left + trashRect.width * 0.5;
+        const targetY = trashRect.top + trashRect.height * 0.34;
+
+        const staggerMs = 280;
+        const flightMs = 760;
+
+        photoCards.forEach(function (card, index) {
+          setTimeout(function () {
+            const cardRect = card.getBoundingClientRect();
+            const cardCenterX = cardRect.left + cardRect.width / 2;
+            const cardCenterY = cardRect.top + cardRect.height / 2;
+            const dx = targetX - cardCenterX;
+            const dy = targetY - cardCenterY;
+
+            card.classList.add('is-trashed');
+            card.style.zIndex = String(20 + index);
+            card.style.transform =
+              'translate3d(' + dx.toFixed(1) + 'px, ' + dy.toFixed(1) + 'px, 0) scale(0.08) rotate(-540deg)';
+            card.style.opacity = '0';
+
+            // Playful gulp bounce as each photo enters the can
+            setTimeout(function () {
+              trashCanWrap.classList.remove('gulp');
+              void trashCanWrap.offsetWidth;
+              trashCanWrap.classList.add('gulp');
+            }, Math.round(flightMs * 0.72));
+          }, index * staggerMs);
+        });
+
+        const totalFlightEnd = (photoCards.length - 1) * staggerMs + flightMs + 220;
+
+        // Close lid and slide trash can off left edge
+        setTimeout(function () {
+          trashCanWrap.classList.remove('gulp', 'open');
+          setTimeout(function () {
+            trashCanWrap.classList.add('exit-left');
+
+            // Fade out Stage 2 and bring in Stage 3
+            setTimeout(function () {
+              stage2.classList.add('fade-out');
+              setTimeout(enterStage3, 460);
+            }, 640);
+          }, 260);
+        }, totalFlightEnd);
+      }
+
+      function enterStage3() {
+        currentStage = 3;
+        stage2.classList.remove('active', 'fade-out');
+        stage2.setAttribute('aria-hidden', 'true');
+
+        cardTitle.textContent = 'Evine geri dön yabalak';
+        cardTitle.classList.add('sad-pulse');
+        catFrame.classList.add('is-hidden');
+        tiktokWrap.classList.add('active');
+        tiktokIframe.src =
+          'https://www.tiktok.com/player/v1/' +
+          TIKTOK_VIDEO_ID +
+          '?autoplay=1&controls=1&music_info=0&description=0&rel=0';
+
+        cardButtons.classList.remove('is-hidden');
+        discordBox.classList.remove('active');
+        resetRunawayButton();
+
+        mainCard.classList.remove('is-hidden');
+        void mainCard.offsetWidth;
+        mainCard.classList.add('fade-in');
+      }
+
+      function enterStage4() {
+        if (currentStage === 4) return;
+        currentStage = 4;
+
+        // Hide floating runaway button immediately
+        resetRunawayButton();
+        cardButtons.classList.add('is-hidden');
+
+        // Stop & hide Stage 3 TikTok video, restore music volume
+        tiktokWrap.classList.remove('active');
+        tiktokIframe.src = 'about:blank';
+        tiktokPlaying = false;
+        setMusicVolume(NORMAL_VOLUME);
+
+        // Happy transformation
+        document.body.classList.add('happy-mode');
+        catFrame.classList.remove('is-hidden');
+        catFrame.classList.add('celebrate');
+        setImageWithFallback(catGif, HAPPY_CAT_SOURCES, 'Mutlu dans eden kedi');
+        cardTitle.textContent = 'Biliyordum affedeceğini! ❤️';
+        cardTitle.classList.remove('sad-pulse');
+        discordBox.classList.add('active');
+
+        // Pop animation on card
+        mainCard.classList.remove('fade-in');
+        void mainCard.offsetWidth;
+        mainCard.classList.add('fade-in');
+
+        launchCelebration();
+      }
+
+      /* =====================================================
+         5. Runaway "Kabul Etme" Button Logic (Stage 3)
+         ===================================================== */
+      function resetRunawayButton() {
+        rejectFloating = false;
+        if (rejectBtn.parentElement !== cardButtons) {
+          cardButtons.insertBefore(rejectBtn, rejectSpacer);
+        }
+        rejectBtn.classList.remove('is-floating');
+        rejectBtn.style.left = '';
+        rejectBtn.style.top = '';
+        rejectBtn.style.width = '';
+        rejectSpacer.classList.remove('active');
+        lastDodgeX = null;
+        lastDodgeY = null;
+        lastDodgeTime = 0;
+      }
+
+      function rectsOverlap(a, b, margin) {
+        return !(
+          a.right + margin < b.left ||
+          a.left - margin > b.right ||
+          a.bottom + margin < b.top ||
+          a.top - margin > b.bottom
+        );
+      }
+
+      function moveRejectButton(pointerX, pointerY) {
+        if (currentStage !== 3) return;
+        const now = Date.now();
+        if (now - lastDodgeTime < 80) return;
+        lastDodgeTime = now;
+
+        const btnRect = rejectBtn.getBoundingClientRect();
+        const btnW = btnRect.width || 142;
+        const btnH = btnRect.height || 50;
+
+        if (!rejectFloating) {
+          rejectFloating = true;
+          rejectSpacer.style.width = btnW + 'px';
+          rejectSpacer.style.height = btnH + 'px';
+          rejectSpacer.classList.add('active');
+          document.body.appendChild(rejectBtn);
+          rejectBtn.style.width = btnW + 'px';
+          rejectBtn.style.left = Math.round(btnRect.left) + 'px';
+          rejectBtn.style.top = Math.round(btnRect.top) + 'px';
+          rejectBtn.classList.add('is-floating');
+          void rejectBtn.offsetWidth;
+        }
+
+        const vw = document.documentElement.clientWidth || window.innerWidth;
+        const vh = document.documentElement.clientHeight || window.innerHeight;
+        const padX = 28;
+        const padTop = 84; // keeps clear of top-right audio toggle
+        const padBottom = 28;
+
+        const maxX = Math.max(padX, vw - btnW - padX);
+        const maxY = Math.max(padTop, vh - btnH - padBottom);
+
+        const acceptRect = acceptBtn.getBoundingClientRect();
+        const refX = typeof pointerX === 'number' ? pointerX : (lastDodgeX ?? btnRect.left);
+        const refY = typeof pointerY === 'number' ? pointerY : (lastDodgeY ?? btnRect.top);
+        const minDistance = 110;
+
+        let chosenX = null;
+        let chosenY = null;
+
+        for (let i = 0; i < 36; i++) {
+          const candX = padX + Math.random() * (maxX - padX);
+          const candY = padTop + Math.random() * (maxY - padTop);
+          const candRect = { left: candX, top: candY, right: candX + btnW, bottom: candY + btnH };
+
+          if (rectsOverlap(candRect, acceptRect, 24)) continue;
+
+          const centerX = candX + btnW / 2;
+          const centerY = candY + btnH / 2;
+          const distFromPointer = Math.hypot(centerX - refX, centerY - refY);
+          const distFromPrev =
+            lastDodgeX === null ? Infinity : Math.hypot(candX - lastDodgeX, candY - lastDodgeY);
+
+          if (distFromPointer >= minDistance && distFromPrev >= minDistance * 0.75) {
+            chosenX = candX;
+            chosenY = candY;
+            break;
+          }
+        }
+
+        // Fallback: farthest safe corner
+        if (chosenX === null) {
+          const corners = [
+            { x: padX, y: padTop },
+            { x: maxX, y: padTop },
+            { x: padX, y: maxY },
+            { x: maxX, y: maxY }
+          ];
+          let bestScore = -1;
+          corners.forEach(function (c) {
+            const cRect = { left: c.x, top: c.y, right: c.x + btnW, bottom: c.y + btnH };
+            if (rectsOverlap(cRect, acceptRect, 12)) return;
+            const score = Math.hypot(c.x + btnW / 2 - refX, c.y + btnH / 2 - refY);
+            if (score > bestScore) {
+              bestScore = score;
+              chosenX = c.x;
+              chosenY = c.y;
+            }
+          });
+          if (chosenX === null) {
+            chosenX = padX;
+            chosenY = maxY;
+          }
+        }
+
+        chosenX = Math.min(Math.max(padX, chosenX), maxX);
+        chosenY = Math.min(Math.max(padTop, chosenY), maxY);
+        lastDodgeX = chosenX;
+        lastDodgeY = chosenY;
+        rejectBtn.style.left = Math.round(chosenX) + 'px';
+        rejectBtn.style.top = Math.round(chosenY) + 'px';
+      }
+
+      /* Button Event Bindings */
+      acceptBtn.addEventListener('click', function () {
+        if (currentStage === 1 || currentStage === 3) {
+          enterStage4();
+        }
+      });
+
+      rejectBtn.addEventListener('click', function (e) {
+        if (currentStage === 1) {
+          enterStage2();
+        } else if (currentStage === 3) {
+          e.preventDefault();
+          moveRejectButton(e.clientX, e.clientY);
+        }
+      });
+
+      rejectBtn.addEventListener('mouseenter', function (e) {
+        if (currentStage === 3) {
+          moveRejectButton(e.clientX, e.clientY);
+        }
+      });
+
+      rejectBtn.addEventListener('pointerenter', function (e) {
+        if (currentStage === 3) {
+          moveRejectButton(e.clientX, e.clientY);
+        }
+      });
+
+      rejectBtn.addEventListener('touchstart', function (e) {
+        if (currentStage === 3) {
+          e.preventDefault();
+          const touch = e.touches && e.touches[0];
+          moveRejectButton(touch ? touch.clientX : undefined, touch ? touch.clientY : undefined);
+        }
+      }, { passive: false });
+
+      rejectBtn.addEventListener('focus', function () {
+        if (currentStage === 3) {
+          moveRejectButton();
+        }
+      });
+
+      // Keep floating button safely inside viewport on resize
+      window.addEventListener('resize', function () {
+        if (currentStage !== 3 || !rejectFloating) return;
+        const rect = rejectBtn.getBoundingClientRect();
+        const vw = document.documentElement.clientWidth || window.innerWidth;
+        const vh = document.documentElement.clientHeight || window.innerHeight;
+        const padX = 28;
+        const padTop = 84;
+        const padBottom = 28;
+        const maxX = Math.max(padX, vw - rect.width - padX);
+        const maxY = Math.max(padTop, vh - rect.height - padBottom);
+        const clampedX = Math.min(Math.max(padX, rect.left), maxX);
+        const clampedY = Math.min(Math.max(padTop, rect.top), maxY);
+        rejectBtn.style.left = Math.round(clampedX) + 'px';
+        rejectBtn.style.top = Math.round(clampedY) + 'px';
+      });
+
+      // Stage 2: BOTH buttons trigger the exact same trash destruction animation
+      stage2AcceptBtn.addEventListener('click', runStage2Destruction);
+      stage2RejectBtn.addEventListener('click', runStage2Destruction);
+
+      /* =====================================================
+         6. Stage 4 Celebration Hearts & Pastel Confetti
+         ===================================================== */
+      function launchCelebration() {
+        const symbols = ['❤️', '💖', '💕', '✨', '🌸', '🎉', '💗', '😻'];
+        const pastelColors = ['#ff85a1', '#ffd166', '#8ecae6', '#a8d8ea', '#b8f2e6', '#d8b4fe'];
+        const total = 44;
+
+        for (let i = 0; i < total; i++) {
+          setTimeout(function () {
+            const el = document.createElement('span');
+            el.className = 'confetti-piece';
+            const isEmoji = Math.random() < 0.62;
+
+            if (isEmoji) {
+              el.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+              el.style.fontSize = (18 + Math.random() * 18).toFixed(0) + 'px';
+            } else {
+              const size = 8 + Math.random() * 9;
+              el.style.width = size.toFixed(0) + 'px';
+              el.style.height = (size * (Math.random() < 0.5 ? 1.5 : 1)).toFixed(0) + 'px';
+              el.style.borderRadius = Math.random() < 0.5 ? '50%' : '3px';
+              el.style.backgroundColor = pastelColors[Math.floor(Math.random() * pastelColors.length)];
+            }
+
+            const startX = Math.random() * 100;
+            const driftX = (Math.random() - 0.5) * 160;
+            const spin = (Math.random() < 0.5 ? -1 : 1) * (240 + Math.random() * 480);
+            const duration = 2.8 + Math.random() * 2.4;
+
+            el.style.left = startX.toFixed(2) + 'vw';
+            el.style.setProperty('--drift-x', driftX.toFixed(1) + 'px');
+            el.style.setProperty('--spin', spin.toFixed(0) + 'deg');
+            el.style.animationDuration = duration.toFixed(2) + 's';
+
+            confettiLayer.appendChild(el);
+            setTimeout(function () {
+              el.remove();
+            }, duration * 1000 + 150);
+          }, i * 55);
+        }
+      }
+    })();
+  </script>
+</body>
+</html>
